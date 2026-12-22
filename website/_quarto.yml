@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "MEUS"
+  site-url: https://marine-ecosystems-of-the-us.github.io/MEUS/
+
+  navbar:
+    background: "#123B56"
+    foreground: white
+    left:
+      - href: index.qmd
+        text: Home
+      - href: themes.qmd
+        text: Themes
+      - href: resources.qmd
+        text: Data & Methods
+
+    right:
+      - icon: github
+        href: https://github.com/Marine-Ecosystems-of-the-US/MEUS
+
+  page-footer:
+    left: "Marine Ecosystems of the United States"
+    right:
+      - text: "Disclaimer and License"
+        href: https://github.com/Marine-Ecosystems-of-the-US/MEUS#disclaimer
+
+format:
+  html:
+    theme: cosmo
+    toc: false
+
+execute:
+  enabled: false

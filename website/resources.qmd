@@ -1,0 +1,34 @@
+---
+title: "Data and Methods"
+---
+
+## Indicator Development
+
+MEUS uses a standardized data framework to support reproducible indicator development across scientific disciplines, geographic regions, and programming languages.
+
+### Data Standards
+
+- [MEUS JSON schema specification](https://github.com/Marine-Ecosystems-of-the-US/MEUS/blob/main/schema/MEUS_JSON_Schema.md)
+- [Machine-readable JSON schema](https://github.com/Marine-Ecosystems-of-the-US/MEUS/blob/main/schema/MEUS_JSON_Schema.json)
+- [Example JSON products](https://github.com/Marine-Ecosystems-of-the-US/MEUS/tree/main/schema/example_json)
+- [MEUS JSON validation script](https://github.com/Marine-Ecosystems-of-the-US/MEUS/blob/main/tools/validate_meus_json.py)
+
+### Development Tools
+
+Reusable tools and example datasets are available to support indicator processing, visualization, and standardized data output.
+
+- [MEUS development tools](https://github.com/Marine-Ecosystems-of-the-US/MEUS/tree/main/tools)
+- [Indicator development workflows](https://github.com/Marine-Ecosystems-of-the-US/MEUS/tree/main/indicators)
+
+### Geographic Regions
+
+MEUS uses standardized geographic boundaries to support consistent regional analysis and national synthesis.
+
+- [EcoCaps regional boundaries](https://github.com/Marine-Ecosystems-of-the-US/MEUS/tree/main/regions)
+
+## Contributing
+
+The MEUS repository supports collaborative indicator development, documentation, and scientific discussion.
+
+- [GitHub repository](https://github.com/Marine-Ecosystems-of-the-US/MEUS)
+- [Questions and discussions through GitHub Issues](https://github.com/Marine-Ecosystems-of-the-US/MEUS/issues)

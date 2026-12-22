@@ -1,0 +1,27 @@
+---
+title: "Themes and Indicators"
+---
+
+MEUS indicators are organized into eight thematic categories that collectively describe the physical, biological, and human dimensions of U.S. marine ecosystems.
+
+| Theme | Focus |
+|---|---|
+| Physical / Climate | Oceanographic conditions, climate variability, and physical processes |
+| Primary Productivity | Phytoplankton, ocean productivity, and the base of marine food webs |
+| Secondary Productivity | Zooplankton and energy transfer through marine food webs |
+| Forage Fish | Availability and dynamics of key forage species |
+| Higher Trophic Level Fish | Predatory fish populations and ecological responses |
+| Protected Species / Wildlife | Marine mammals, seabirds, turtles, and other wildlife |
+| Habitat | Distribution and condition of marine habitats |
+| Human Dimensions | Human interactions with marine ecosystems and fisheries |
+
+## Indicators under development
+
+Initial indicator development includes:
+
+- [Sea Surface Temperature](https://github.com/Marine-Ecosystems-of-the-US/MEUS/tree/main/indicators/SST)
+- [Sea Ice](https://github.com/Marine-Ecosystems-of-the-US/MEUS/tree/main/indicators/SEAICE)
+
+Additional indicators and theme-specific pages will be incorporated as development progresses.
+
+*Preliminary indicator products are subject to scientific review and revision.*

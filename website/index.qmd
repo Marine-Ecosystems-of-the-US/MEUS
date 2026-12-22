@@ -1,0 +1,27 @@
+---
+title: "Marine Ecosystems of the United States"
+subtitle: "NOAA Fisheries | Office of Science and Technology"
+![](https://raw.githubusercontent.com/Marine-Ecosystems-of-the-US/MEUS/main/assets/MEUS.png){width=250px fig-align="center"}
+---
+
+**Marine Ecosystem Division (ST7)**
+
+## About MEUS
+
+The Marine Ecosystems of the United States (MEUS) report synthesizes environmental, oceanographic, ecological, and fisheries information to describe changing conditions across U.S. marine ecosystems. The report brings together a suite of indicators that characterize physical and biological conditions, ecosystem processes, and factors that may affect living marine resources and fisheries.
+
+MEUS provides a national framework for examining patterns of ecosystem change and placing regional conditions within a broader U.S. context. Indicators are selected based on their relevance to understanding ecosystem conditions, their ability to capture meaningful changes over time, and the availability of consistent data. The report draws on established monitoring programs, research products, and other sources of information to provide a repeatable basis for tracking ecosystem conditions from year to year.
+
+Information in this report is organized around indicators and synthesis products that describe major patterns and changes observed across U.S. marine ecosystems. Individual indicators provide information about specific environmental or ecological conditions, while synthesis products bring multiple indicators together to examine broader patterns of ecosystem change.
+
+The report is intended to support ecosystem assessment, scientific synthesis, and fisheries management by providing accessible information on the environmental context in which U.S. fisheries operate. The indicators and synthesis presented here can also help identify emerging patterns and areas where additional investigation may be warranted.
+
+## Explore MEUS
+
+- [Themes and indicators](themes.qmd)
+- [Data, methods, and development resources](resources.qmd)
+- [MEUS GitHub repository](https://github.com/Marine-Ecosystems-of-the-US/MEUS)
+
+---
+
+*This website is under active development. Preliminary indicators and products are subject to revision.*

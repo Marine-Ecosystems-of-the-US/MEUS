@@ -18,3 +18,15 @@ _site/
 
 # Local credentials
 .env
+
+# Large scientific datasets
+*.nc
+*.nc4
+*.hdf
+*.h5
+*.hdf5
+*.grib
+*.grib2
+*.tif
+*.tiff
+*.zarr/

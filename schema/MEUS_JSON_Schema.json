@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MEUS indicator product v1.0.0",
+  "description": "Draft lightweight exchange contract. Examples are synthetic. Cross-field checks are in validate_meus_json.py.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "indicator",
+    "product_type",
+    "region",
+    "source",
+    "period",
+    "temporal_resolution",
+    "primary_variable",
+    "variables",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "indicator": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "product_type": {
+      "enum": [
+        "map",
+        "timeseries",
+        "summary"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "temporal_resolution": {
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly",
+        "seasonal",
+        "annual",
+        "irregular",
+        "period"
+      ]
+    },
+    "primary_variable": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "variables": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "data_type": {
+            "enum": [
+              "number",
+              "integer",
+              "string",
+              "boolean"
+            ],
+            "default": "number"
+          },
+          "categories": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "value",
+                "label"
+              ],
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "metadata": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "units",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "data": {},
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "default": "default"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "end": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "product_type": {
+            "const": "map"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "temporal_resolution": {
+            "const": "period"
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "latitude",
+              "longitude",
+              "longitude_convention",
+              "values"
+            ],
+            "properties": {
+              "latitude": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "longitude": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "longitude_convention": {
+                "enum": [
+                  "-180_to_180",
+                  "0_to_360"
+                ]
+              },
+              "values": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": [
+                        "number",
+                        "string",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "period_end": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                }
+              },
+              "required": [
+                "date"
+              ],
+              "additionalProperties": {
+                "type": [
+                  "number",
+                  "string",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "schema_version": "1.0.0",
+      "indicator": "ocean_acidification",
+      "product_type": "timeseries",
+      "region": "example:california_current",
+      "source": "Synthetic demonstration (not observed data)",
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-31"
+      },
+      "temporal_resolution": "monthly",
+      "primary_variable": "ph",
+      "variables": {
+        "ph": {
+          "units": "1",
+          "description": "Monthly pH on the total scale"
+        }
+      },
+      "data": [
+        {
+          "date": "2026-01-01",
+          "ph": 8.06
+        },
+        {
+          "date": "2026-02-01",
+          "ph": 8.03
+        },
+        {
+          "date": "2026-03-01",
+          "ph": null
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "indicator": "sst_trend",
+      "product_type": "map",
+      "region": "meus:global",
+      "source": "Synthetic demonstration (not observed data)",
+      "period": {
+        "start": "1982-01-01",
+        "end": "2026-12-31"
+      },
+      "temporal_resolution": "period",
+      "primary_variable": "trend",
+      "variables": {
+        "trend": {
+          "units": "degC decade-1",
+          "description": "Long-term trend in SST"
+        }
+      },
+      "data": {
+        "latitude": [
+          30.125,
+          30.375
+        ],
+        "longitude": [
+          -120.375,
+          -120.125
+        ],
+        "longitude_convention": "-180_to_180",
+        "values": {
+          "trend": [
+            [
+              0.31,
+              0.24
+            ],
+            [
+              0.28,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "indicator": "sea_ice_monthly_anomaly",
+      "product_type": "summary",
+      "region": "nsidc_sea_ice_index:beaufort_sea",
+      "source": "Synthetic demonstration (not observed data)",
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-31"
+      },
+      "temporal_resolution": "monthly",
+      "primary_variable": "anomaly_km2",
+      "variables": {
+        "anomaly_km2": {
+          "units": "km2",
+          "description": "Monthly extent minus reference mean"
+        },
+        "category_score": {
+          "units": "1",
+          "description": "Historical category",
+          "data_type": "integer",
+          "categories": [
+            {
+              "value": -1,
+              "label": "Low",
+              "color": "#EF8A62"
+            },
+            {
+              "value": 0,
+              "label": "Typical",
+              "color": "#EEEEEE"
+            },
+            {
+              "value": 1,
+              "label": "High",
+              "color": "#67A9CF"
+            }
+          ]
+        }
+      },
+      "data": [
+        {
+          "date": "2026-01-01",
+          "anomaly_km2": -100,
+          "category_score": -1
+        },
+        {
+          "date": "2026-02-01",
+          "anomaly_km2": 0,
+          "category_score": 0
+        },
+        {
+          "date": "2026-03-01",
+          "anomaly_km2": null,
+          "category_score": null
+        }
+      ],
+      "metadata": {
+        "climatology": "1981-2010",
+        "method": "Synthetic anomaly and relative category demonstration"
+      }
+    }
+  ]
+}

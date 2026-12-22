@@ -1,0 +1,20 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Quarto
+.quarto/
+_site/
+
+# Local credentials
+.env

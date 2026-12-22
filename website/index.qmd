@@ -3,7 +3,7 @@ title: "Marine Ecosystems of the United States"
 subtitle: "NOAA Fisheries | Office of Science and Technology"
 ---
 
-![](https://raw.githubusercontent.com/Marine-Ecosystems-of-the-US/MEUS/main/assets/MEUS.png){width=250px fig-align="center"}
+![](https://raw.githubusercontent.com/Marine-Ecosystems-of-the-US/MEUS/main/assets/MEUS.png){width=250px fig-align="left"}
 
 **Marine Ecosystem Division (ST7)**
 

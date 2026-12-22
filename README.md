@@ -1,4 +1,4 @@
-<p align="center">
+<p align="left">
   <img src="assets/MEUS.png" alt="MEUS Logo" width="300">
 </p>
 
